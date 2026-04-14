@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Foco no YouTube (Sem Shorts)",
+  "version": "1.1",
+  "description": "Oculta os Shorts da interface do YouTube.",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon48.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
