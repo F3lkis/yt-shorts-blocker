@@ -1,27 +1,23 @@
-// Redireciona o usuário para a página inicial se ele acessar um link /shorts/
+// Bloqueia o acesso direto a URLs de Shorts e redireciona para a página inicial do YouTube
 const blockShortsUrl = (): void => {
     if (window.location.pathname.startsWith('/shorts/')) {
         window.location.replace('https://www.youtube.com');
     }
 };
-
-// Remove os elementos visuais dos Shorts usando seletores CSS
+// Esconde elementos relacionados a Shorts na interface do YouTube
 const hideShortsElements = (): void => {
-    // Esses seletores são baseados na estrutura atual do YouTube. 
-    // Se o YouTube atualizar o layout, esses seletores podem precisar de ajustes.
     const selectors: string[] = [
-        'a[title="Shorts"]', // Botão "Shorts" no menu lateral
-        'ytd-rich-shelf-renderer[is-shorts]', // Prateleira de Shorts na página inicial
-        'ytd-reel-shelf-renderer', // Outro formato de prateleira de Shorts
-        'ytm-reel-shelf-renderer', // Prateleira na versão mobile
-        '[overlay-style="SHORTS"]' // Ícone/overlay em thumbnails misturados
+        'a[title="Shorts"]',
+        'ytd-rich-shelf-renderer[is-shorts]',
+        'ytd-reel-shelf-renderer',
+        'ytm-reel-shelf-renderer',
+        '[overlay-style="SHORTS"]'
     ];
 
     selectors.forEach(selector => {
         const elements = document.querySelectorAll(selector);
         elements.forEach(element => {
             const htmlElement = element as HTMLElement;
-            // Só altera se ainda não estiver oculto para poupar processamento
             if (htmlElement.style.display !== 'none') {
                 htmlElement.style.display = 'none';
             }
@@ -29,17 +25,59 @@ const hideShortsElements = (): void => {
     });
 };
 
-// Cria um observador para monitorar mudanças na página (já que o YouTube carrega coisas dinamicamente)
+// Remove anúncios estáticos, clica no botão "Pular Anúncio" e lida com anúncios em vídeo que não podem ser pulados
+const removeAds = (): void => {
+    // 1. Esconde banners e anúncios estáticos pela página
+    const adBanners: string[] = [
+        'ytd-ad-slot-renderer',
+        'ytd-banner-promo-renderer',
+        'ytd-promoted-sparkles-web-renderer',
+        '#masthead-ad',
+        '.ytd-in-feed-ad-layout-renderer',
+        'ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"]'
+    ];
+
+    adBanners.forEach(selector => {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(element => {
+            const htmlElement = element as HTMLElement;
+            if (htmlElement.style.display !== 'none') {
+                htmlElement.style.display = 'none';
+            }
+        });
+    });
+
+    // 2. Clica automaticamente no botão "Pular Anúncio"
+    const skipButtons = document.querySelectorAll('.ytp-ad-skip-button, .ytp-ad-skip-button-modern');
+    if (skipButtons.length > 0) {
+        (skipButtons[0] as HTMLElement).click();
+    }
+
+    // 3. Lida com anúncios em vídeo que não podem ser pulados
+    // Se o elemento overlay de anúncio existir, o anúncio está rodando
+    const isAdPlaying = document.querySelector('.ad-showing'); 
+    if (isAdPlaying) {
+        const videoElement = document.querySelector('video.html5-main-video') as HTMLVideoElement | null;
+        if (videoElement) {
+            // Muta o som e acelera o vídeo para o limite máximo permitido pelo navegador (geralmente 16x)
+            videoElement.muted = true;
+            if (videoElement.playbackRate < 10) {
+                videoElement.playbackRate = 16;
+            }
+        }
+    }
+};
+
+// Observa mudanças no DOM para aplicar as funções de bloqueio e remoção de anúncios em tempo real
 const observer = new MutationObserver(() => {
     blockShortsUrl();
     hideShortsElements();
+    removeAds();
 });
 
-// Inicia a extensão
 const init = (): void => {
     blockShortsUrl();
     
-    // Observa todo o documento em busca de novos nós sendo adicionados
     observer.observe(document.documentElement, {
         childList: true,
         subtree: true
