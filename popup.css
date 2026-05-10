@@ -1,57 +1,103 @@
 body {
-    width: 220px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    padding: 15px;
-    background-color: #f9f9f9;
+  width: 240px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 15px;
+  background-color: #f9f9f9;
 }
 
 .container {
-    text-align: center;
+  text-align: center;
 }
 
 .logo {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 10px;
-    border-radius: 8px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  border-radius: 8px;
 }
 
 h1 {
-    font-size: 16px;
-    color: #333;
-    margin: 0 0 5px 0;
+  font-size: 16px;
+  color: #333;
+  margin: 0 0 5px 0;
 }
 
 p {
-    font-size: 12px;
-    color: #666;
-    margin-bottom: 15px;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 12px;
 }
 
 .status-badge {
-    display: inline-block;
-    padding: 5px 12px;
-    background-color: #4CAF50;
-    color: white;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    margin-bottom: 15px;
+  display: inline-block;
+  padding: 4px 12px;
+  background-color: #4CAF50;
+  color: white;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+/* Caixa de estatísticas das EasyLists */
+.stats-box {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.stat:last-child {
+  margin-bottom: 0;
+}
+
+.stat-label {
+  color: #666;
+}
+
+.stat-value {
+  font-weight: bold;
+  color: #333;
 }
 
 button {
-    width: 100%;
-    padding: 8px;
-    background-color: #ff0000;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 12px;
-    transition: background 0.3s;
+  width: 100%;
+  padding: 8px;
+  background-color: #ff0000;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s;
+  margin-bottom: 6px;
 }
 
-button:hover {
-    background-color: #cc0000;
+button:hover:not(:disabled) {
+  background-color: #cc0000;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background-color: #888;
+}
+
+button.secondary:hover {
+  background-color: #666;
 }

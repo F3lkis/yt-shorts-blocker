@@ -1,16 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="popup.css">
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-    <div class="container">
-        <img src="icon48.png" alt="Logo" class="logo">
-        <h1>Focus Tube</h1>
-        <p>Os Shorts estão sendo bloqueados!</p>
-        <div class="status-badge">Ativo</div>
-        <button id="feedbackBtn">Enviar Feedback</button>
+  <div class="container">
+    <img src="icon48.png" alt="Logo" class="logo">
+    <h1>Focus Tube</h1>
+    <p>Shorts e anúncios estão bloqueados!</p>
+    <div class="status-badge">Ativo</div>
+
+    <div class="stats-box">
+      <div class="stat">
+        <span class="stat-label">Regras EasyList</span>
+        <span class="stat-value" id="ruleCount">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Última atualização</span>
+        <span class="stat-value" id="lastUpdate">—</span>
+      </div>
     </div>
+
+    <button id="updateBtn">↻ Atualizar Listas Agora</button>
+    <button id="feedbackBtn" class="secondary">Enviar Feedback</button>
+  </div>
+  <script src="popup.js"></script>
 </body>
 </html>

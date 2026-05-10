@@ -1,0 +1,70 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   FocusTube — Regras cosméticas EasyList / uBlock para YouTube
+   Injetado via manifest content_scripts (css) para máxima performance.
+   O CSS é aplicado ANTES do JS, evitando flash de conteúdo indesejado.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Slots de anúncio */
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-promoted-video-renderer,
+ytd-search-pyv-renderer,
+ytd-action-companion-ad-renderer,
+ytd-display-ad-renderer,
+ytd-companion-slot-renderer,
+ytd-compact-promoted-item-renderer,
+ytd-banner-promo-renderer,
+ytd-statement-banner-renderer,
+ytd-masthead-ad-v4-renderer,
+ytd-masthead-ad-v3-renderer,
+ytd-player-legacy-desktop-watch-ads-renderer,
+ytd-mealbar-promo-renderer,
+ytd-search-pyv-renderer {
+  display: none !important;
+}
+
+/* Masthead (banner topo da página) */
+#masthead-ad {
+  display: none !important;
+}
+
+/* Overlays do player de vídeo */
+.ytp-ad-overlay-container,
+.ytp-ad-text-overlay,
+.ytp-ad-image-overlay,
+.ytp-ad-progress,
+.ytp-ad-progress-list {
+  display: none !important;
+}
+
+/* Painel lateral de anúncios */
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+#offer-module {
+  display: none !important;
+}
+
+/* Rastreadores de viewability do Google */
+.GoogleActiveViewElement,
+.GoogleActiveViewInnerContainer {
+  display: none !important;
+}
+
+/* Shorts — botão no menu lateral */
+ytd-guide-entry-renderer:has(a[href="/shorts"]),
+ytd-mini-guide-entry-renderer:has(a[href="/shorts"]),
+a[title="Shorts"],
+a[href="/shorts"],
+ytd-rich-shelf-renderer[is-shorts],
+ytd-reel-shelf-renderer,
+ytm-reel-shelf-renderer,
+[overlay-style="SHORTS"] {
+  display: none !important;
+}
+
+/* Upsell YouTube Premium */
+ytd-popup-container:has(yt-upsell-dialog-renderer),
+tp-yt-paper-dialog:has(yt-upsell-dialog-renderer),
+#email-promo-dialog {
+  display: none !important;
+}
